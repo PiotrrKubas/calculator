@@ -12,12 +12,13 @@ body {
 }
 
 .calculator {
-	height: 500px;
+	height: 420px;
 	width: 250px;
 	display: flex;
 	flex-direction: column;
-	background-color: darkslategray;
+	background-color: rgb(42, 3, 52);
 	border: 2px solid black;
+	border-radius: 5%;
 
 	button {
 		background-color: black;
@@ -30,12 +31,25 @@ body {
 
 .screen {
 	display: flex;
+	flex-direction: column;
 	height: 100px;
 	width: 250px;
-	background-color: darkgrey;
+	background-color: rgb(19, 1, 24);
+	border-radius: 9%;
 }
-
+.screen-secondary {
+	height: 40px;
+	width: 250px;
+}
+.screen-main {
+	height: 60px;
+	width: 250px;
+}
 .buttons {
 	display: flex;
 	flex-shrink: 0;
+	margin-top: 10px;
+	margin-left: 5px;
+	font-size: large;
+	font-weight: bold;
 }
