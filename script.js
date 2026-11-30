@@ -1,6 +1,10 @@
 let a = 0;
 let b = 0;
 let operator;
+let mainValue = 0;
+
+document.querySelector('.screen-main').textContent = 9999999999;
+document.querySelector('.screen-secondary').textContent = 9999999999;
 
 function add(a, b) {
 	return a + b;

@@ -16,16 +16,18 @@ body {
 	width: 250px;
 	display: flex;
 	flex-direction: column;
-	background-color: rgb(42, 3, 52);
+	background-color: #485664;
 	border: 2px solid black;
 	border-radius: 5%;
 
 	button {
-		background-color: black;
 		color: white;
 		width: 60px;
 		height: 60px;
 		border-radius: 50%;
+		border: 1px solid gray;
+		margin-top: 1px;
+		font-size: 27px;
 	}
 }
 
@@ -34,16 +36,25 @@ body {
 	flex-direction: column;
 	height: 100px;
 	width: 250px;
-	background-color: rgb(19, 1, 24);
-	border-radius: 9%;
 }
 .screen-secondary {
 	height: 40px;
 	width: 250px;
+	color: gray;
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-end;
+	text-shadow: 1px 1px 2px black;
 }
 .screen-main {
 	height: 60px;
 	width: 250px;
+	color: white;
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-end;
+	font-size: 45px;
+	text-shadow: 1px 1px 2px black;
 }
 .buttons {
 	display: flex;
@@ -52,4 +63,16 @@ body {
 	margin-left: 5px;
 	font-size: large;
 	font-weight: bold;
+}
+
+.center {
+	background-color: #406c80;
+}
+
+.top {
+	background-color: #805740;
+}
+
+.side {
+	background-color: #ff5c00;
 }
