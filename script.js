@@ -1,50 +1,83 @@
-const buttons = document.querySelectorAll('.buttons');
+const numberBtns = document.querySelectorAll('.numbers');
+const operatorBtns = document.querySelectorAll('.operator');
+const equalBtn = document.querySelector('.equal');
+const backspaceBtn = document.querySelector('.backspace');
+const clearBtn = document.querySelector('.clear');
+const decimalBtn = document.querySelector('.decimal');
+const toggleBtn = document.querySelector('.toggle');
+
 const mainText = document.querySelector('.screen-main');
 const secondaryText = document.querySelector('.screen-secondary');
+
 let a = 0;
 let b = 0;
 let operator;
 let mainValue = 0;
 
-for (let i = 0; i < buttons.length; i++) {
-	buttons[i].addEventListener('click', (Event) => {
-		if (
-			Event.target.classList.contains('numbers') &&
-			mainText.textContent.length < 11
-		) {
+/*		EVENTS		*/
+for (let i = 0; i < numberBtns.length; i++) {
+	numberBtns[i].addEventListener('click', (Event) => {
+		if (mainText.textContent.length < 11) {
 			mainText.textContent += Event.target.id;
 		}
 	});
-}
 
-function add(a, b) {
-	return a + b;
-}
-function subtract(a, b) {
-	return a - b;
-}
-function multiply(a, b) {
-	return a * b;
-}
-function divide(a, b) {
-	return a / b;
-}
-function operate(a, b, operator) {
-	switch (operator) {
-		case '+':
-			add(a, b);
-			break;
-		case '-':
-			subtract(a, b);
-			break;
-		case '*':
-			multiply(a, b);
-			break;
-		case '/':
-			divide(a, b);
-			break;
+	for (let i = 0; i < operatorBtns.length; i++) {
+		operatorBtns[i].addEventListener('click', (Event) => {
+			if (
+				mainText.textContent.length > 0 &&
+				secondaryText.textContent.length > 0
+			) {
+				b = Number(mainText.textContent);
+				let c = operate(a, b, operator);
+				console.log(a, b, operator);
+			} else if (
+				Event.target.classList.contains('operator') &&
+				mainText.textContent.length > 0
+			) {
+				operator = Event.target.id;
+				a = Number(mainText.textContent);
+				secondaryText.textContent = `${mainText.textContent}  ${operator}`;
+				mainText.textContent = null;
+			}
+		});
+	}
+	/*		CALCULATIONS		*/
+	function add(a, b) {
+		return a + b;
+	}
+	function subtract(a, b) {
+		return a - b;
+	}
+	function multiply(a, b) {
+		return a * b;
+	}
+	function divide(a, b) {
+		return a / b;
+	}
+	function modulo(a, b) {
+		return a % b;
+	}
+	function operate(a, b, operator) {
+		switch (operator) {
+			case '+':
+				add(a, b);
+				break;
+			case '-':
+				return a - b;
+				break;
+			case '*':
+				multiply(a, b);
+				break;
+			case '/':
+				divide(a, b);
+				break;
+			case '%':
+				modulo(a, b);
+				break;
 
-		default:
-			break;
+			default:
+				break;
+		}
 	}
 }
