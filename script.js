@@ -9,10 +9,9 @@ const toggleBtn = document.querySelector('.toggle');
 const mainText = document.querySelector('.screen-main');
 const secondaryText = document.querySelector('.screen-secondary');
 
-let a = 0;
-let b = 0;
-let operator;
-let mainValue = 0;
+let a = null;
+let b = null;
+let operator = null;
 
 /*		EVENTS		*/
 for (let i = 0; i < numberBtns.length; i++) {
@@ -42,6 +41,23 @@ for (let i = 0; i < numberBtns.length; i++) {
 			}
 		});
 	}
+
+	equalBtn.addEventListener('click', (Event) => {});
+	backspaceBtn.addEventListener('click', (Event) => {});
+	clearBtn.addEventListener('click', (Event) => {
+		mainText.textContent = null;
+		secondaryText.textContent = null;
+		a = null;
+		b = null;
+		operator = null;
+	});
+	decimalBtn.addEventListener('click', (Event) => {
+		if (!mainText.textContent.includes('.')) {
+			mainText.textContent += '.';
+		}
+	});
+	toggleBtn.addEventListener('click', (Event) => {});
+
 	/*		CALCULATIONS		*/
 	function add(a, b) {
 		return a + b;
